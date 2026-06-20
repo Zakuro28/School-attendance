@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Custom component classes ──────────────────────────────────────────────
+   These use Tailwind's @apply so we can write class="nav-link" in Blade
+   instead of repeating the full Tailwind utility string everywhere.
+─────────────────────────────────────────────────────────────────────────── */
+
+@layer components {
+
+    /* Navigation link in the top bar */
+    .nav-link {
+        @apply text-indigo-200 hover:text-white hover:bg-indigo-600
+               px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150;
+    }
+
+    /* Active navigation link (current page) */
+    .nav-link-active {
+        @apply text-white bg-indigo-600;
+    }
+
+    /* Standard card container used on dashboard and list pages */
+    .card {
+        @apply bg-white rounded-2xl shadow-sm border border-slate-100 p-6;
+    }
+
+    /* Primary action button (save, create, submit) */
+    .btn-primary {
+        @apply bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium
+               px-4 py-2 rounded-lg transition-colors focus:outline-none
+               focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2;
+    }
+
+    /* Secondary / cancel button */
+    .btn-secondary {
+        @apply bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium
+               px-4 py-2 rounded-lg border border-slate-300 transition-colors
+               focus:outline-none focus:ring-2 focus:ring-slate-300;
+    }
+
+    /* Danger button (delete) */
+    .btn-danger {
+        @apply bg-red-600 hover:bg-red-700 text-white text-sm font-medium
+               px-3 py-1.5 rounded-lg transition-colors;
+    }
+
+    /* Standard text input field */
+    .form-input {
+        @apply w-full border border-slate-300 rounded-lg px-3 py-2 text-sm
+               text-slate-900 bg-white placeholder-slate-400
+               focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+               transition-shadow;
+    }
+
+    /* Standard select / dropdown */
+    .form-select {
+        @apply w-full border border-slate-300 rounded-lg px-3 py-2 text-sm
+               text-slate-900 bg-white
+               focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500;
+    }
+
+    /* Form field label */
+    .form-label {
+        @apply block text-sm font-medium text-slate-700 mb-1;
+    }
+
+    /* Validation error message below a field */
+    .form-error {
+        @apply mt-1 text-xs text-red-600;
+    }
+
+    /* Table used across all list pages */
+    .data-table {
+        @apply w-full text-sm text-left border-collapse;
+    }
+
+    .data-table th {
+        @apply bg-slate-50 text-slate-500 font-semibold uppercase text-xs
+               tracking-wider px-4 py-3 border-b border-slate-200;
+    }
+
+    .data-table td {
+        @apply px-4 py-3 border-b border-slate-100 text-slate-700;
+    }
+
+    .data-table tr:last-child td {
+        @apply border-b-0;
+    }
+}
